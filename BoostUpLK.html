@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoostUp.LK | Sri Lanka's #1 Social Growth Partner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&display=swap');
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #f59e0b;
+            --dark-bg: #0f172a;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0b0f1a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Flashy Splash Screen */
+        #splash {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1e293b, #0f172a);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .loader-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Navigation Glass */
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Slideshow Fix: Ensuring full content visibility */
+        .hero-container {
+            height: 350px;
+            @media (min-width: 768px) { height: 500px; }
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: all 0.8s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .slide.active { opacity: 1; z-index: 10; }
+
+        .slide-bg-1 { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
+        .slide-bg-2 { background: linear-gradient(135deg, #db2777 0%, #9333ea 100%); }
+        .slide-bg-3 { background: linear-gradient(135deg, #0891b2 0%, #4f46e5 100%); }
+
+        /* Floating Animation */
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* Product Cards Upgrade */
+        .product-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            background: rgba(30, 41, 59, 0.8);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Price Tags */
+        .save-badge {
+            background: linear-gradient(to right, #f59e0b, #ef4444);
+            color: white;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 99px;
+            text-transform: uppercase;
+        }
+
+        /* WhatsApp Button */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            animation: pulse-wa 2s infinite;
+        }
+
+        @keyframes pulse-wa {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="no-scrollbar">
+
+    <!-- Splash Screen -->
+    <div id="splash">
+        <div class="text-5xl md:text-7xl font-black italic tracking-tighter">
+            <span class="text-indigo-500">BOOST</span><span class="text-pink-500">UP</span>
+        </div>
+        <p class="text-slate-500 font-bold uppercase tracking-widest text-[10px] mt-2">Sri Lanka's SMM Giant</p>
+        <div class="loader-bar">
+            <div id="loader-fill" class="loader-fill"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-[500] glass-nav px-4 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-pink-500 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg">B</div>
+                <div class="leading-none">
+                    <span class="text-lg md:text-xl font-black tracking-tight">BoostUp<span class="text-indigo-500">.LK</span></span>
+                    <span class="text-[8px] font-bold text-indigo-400 uppercase block tracking-tighter">Premium Growth Panel</span>
+                </div>
+            </div>
+            <div class="flex gap-2">
+                <a href="https://wa.me/94789426655" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-[10px] font-bold flex items-center gap-2 transition-all">
+                    <i class="fa-solid fa-headset"></i> LIVE SUPPORT
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto pb-20">
+        
+        <!-- Hero Slideshow Fix -->
+        <section class="relative hero-container overflow-hidden md:mt-6 md:rounded-[40px] shadow-2xl mx-0 md:mx-4">
+            <div id="slides-wrapper" class="h-full w-full">
+                <!-- Slide 1 -->
+                <div class="slide active slide-bg-1">
+                    <div class="relative z-10 p-6">
+                        <span class="bg-white/20 backdrop-blur text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase mb-4 inline-block">Flash Sale Live</span>
+                        <h2 class="text-4xl md:text-7xl font-black text-white leading-none mb-4">30% DISCOUNT <br><span class="text-amber-400">EVERYTHING!</span></h2>
+                        <p class="text-white/80 text-sm md:text-xl max-w-2xl mx-auto mb-8">Boost your Facebook, TikTok & Instagram profiles with Sri Lanka's most trusted SMM partner.</p>
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <div class="flex items-center gap-2 bg-black/30 px-4 py-2 rounded-2xl border border-white/10">
+                                <i class="fa-solid fa-bolt text-amber-400"></i>
+                                <span class="text-xs font-bold">Fast Delivery</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-black/30 px-4 py-2 rounded-2xl border border-white/10">
+                                <i class="fa-solid fa-shield-check text-green-400"></i>
+                                <span class="text-xs font-bold">Non-Drop</span>
+                            </div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-star-of-life absolute top-10 right-10 text-9xl text-white/5 animate-spin-slow"></i>
+                </div>
+                <!-- Slide 2 -->
+                <div class="slide slide-bg-2">
+                    <div class="relative z-10 p-6">
+                        <h2 class="text-4xl md:text-7xl font-black text-white leading-none mb-4">HAPPY NEW <br>YEAR 2026</h2>
+                        <p class="text-white/80 text-sm md:text-xl mb-6">Celebrate with the best rates in the market. Limited time only!</p>
+                        <button class="bg-white text-pink-600 px-8 py-3 rounded-full font-black text-sm shadow-xl">CLAIM OFFERS</button>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="slide slide-bg-3">
+                    <div class="relative z-10 p-6">
+                        <span class="bg-amber-400 text-black text-[10px] font-black px-4 py-1.5 rounded-full uppercase mb-4 inline-block">Mega Bonus</span>
+                        <h2 class="text-4xl md:text-7xl font-black text-white leading-none mb-4">BUY 10K FB <br>GET 1K FREE</h2>
+                        <p class="text-white/80 text-sm md:text-xl">Automatic bonus added to every 10K package order.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide Indicators -->
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-30">
+                <div class="dot w-10 h-1.5 rounded-full bg-white transition-all cursor-pointer"></div>
+                <div class="dot w-10 h-1.5 rounded-full bg-white/20 transition-all cursor-pointer"></div>
+                <div class="dot w-10 h-1.5 rounded-full bg-white/20 transition-all cursor-pointer"></div>
+            </div>
+        </section>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 px-4 mt-12 mb-12">
+            <div class="flex items-center gap-3 bg-slate-900/50 p-4 rounded-3xl border border-white/5">
+                <div class="text-indigo-400 text-2xl"><i class="fa-solid fa-truck-fast"></i></div>
+                <div><h4 class="text-xs font-bold">Fast Start</h4><p class="text-[9px] text-slate-500 uppercase">Within 1 Hour</p></div>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-900/50 p-4 rounded-3xl border border-white/5">
+                <div class="text-green-400 text-2xl"><i class="fa-solid fa-rotate-left"></i></div>
+                <div><h4 class="text-xs font-bold">Non-Drop</h4><p class="text-[9px] text-slate-500 uppercase">Lifetime Refill</p></div>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-900/50 p-4 rounded-3xl border border-white/5">
+                <div class="text-pink-400 text-2xl"><i class="fa-solid fa-lock"></i></div>
+                <div><h4 class="text-xs font-bold">100% Safe</h4><p class="text-[9px] text-slate-500 uppercase">No Password</p></div>
+            </div>
+            <div class="flex items-center gap-3 bg-slate-900/50 p-4 rounded-3xl border border-white/5">
+                <div class="text-amber-400 text-2xl"><i class="fa-solid fa-check-double"></i></div>
+                <div><h4 class="text-xs font-bold">Best Price</h4><p class="text-[9px] text-slate-500 uppercase">Verified Panel</p></div>
+            </div>
+        </div>
+
+        <!-- Hot Services Grid -->
+        <section class="px-4">
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-black flex items-center gap-3">
+                    <span class="w-2 h-8 bg-indigo-500 rounded-full"></span> Hot Services
+                </h3>
+                <div class="text-[10px] font-black text-indigo-400 flex items-center gap-2">
+                    <i class="fa-solid fa-circle animate-pulse text-[6px]"></i> SERVERS ACTIVE
+                </div>
+            </div>
+
+            <div id="product-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <!-- Data injected by JS -->
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="mt-20 px-4 text-center">
+            <div class="bg-gradient-to-br from-indigo-900/50 to-pink-900/50 p-10 rounded-[40px] border border-white/10">
+                <h3 class="text-3xl font-black mb-10">Our Success Stories</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div><h4 class="text-4xl font-black text-indigo-400 mb-1">5.2K+</h4><p class="text-[10px] uppercase font-bold text-slate-400">Happy Clients</p></div>
+                    <div><h4 class="text-4xl font-black text-pink-400 mb-1">12M+</h4><p class="text-[10px] uppercase font-bold text-slate-400">Likes Delivered</p></div>
+                    <div><h4 class="text-4xl font-black text-amber-400 mb-1">8M+</h4><p class="text-[10px] uppercase font-bold text-slate-400">Followers Gained</p></div>
+                    <div><h4 class="text-4xl font-black text-green-400 mb-1">100%</h4><p class="text-[10px] uppercase font-bold text-slate-400">Secure Service</p></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Full Screen Product View Modal -->
+    <div id="p-modal" class="fixed inset-0 z-[2000] hidden flex items-end md:items-center justify-center p-0 md:p-6">
+        <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-md" onclick="closeModal()"></div>
+        <div class="relative bg-slate-900 w-full max-w-3xl h-[95vh] md:h-auto md:max-h-[90vh] rounded-t-[40px] md:rounded-[40px] overflow-hidden flex flex-col border-t md:border border-white/10 shadow-2xl">
+            
+            <div class="p-6 overflow-y-auto flex-1 no-scrollbar" id="modal-body">
+                <!-- Modal Body from JS -->
+            </div>
+
+            <!-- Fixed Purchase Footer -->
+            <div class="p-6 bg-slate-900/80 backdrop-blur-xl border-t border-white/5 flex flex-col gap-4">
+                <div class="flex items-center justify-between px-2">
+                    <div>
+                        <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Selected Package Price</p>
+                        <div class="flex items-center gap-3">
+                            <span id="m-final-price" class="text-3xl font-black text-white">Rs.0</span>
+                            <span id="m-save-tag" class="bg-green-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full">SAVE RS.0</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="sendOrder()" class="w-full bg-gradient-to-r from-indigo-600 to-indigo-800 hover:scale-[1.02] text-white font-black py-5 rounded-[24px] shadow-2xl flex items-center justify-center gap-3 transition-all active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> CONTINUE ON WHATSAPP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/94789426655" target="_blank" class="wa-float">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Live Toast Notifications -->
+    <div id="toast" class="fixed bottom-28 left-4 right-4 md:left-8 md:right-auto z-[3000] hidden">
+        <div class="bg-indigo-600 text-white p-4 rounded-3xl shadow-2xl flex items-center gap-4 border border-white/20">
+            <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center"><i class="fa-solid fa-shopping-bag"></i></div>
+            <div class="leading-tight">
+                <p id="t-user" class="text-xs font-black">Dinil from Matara</p>
+                <p id="t-action" class="text-[10px] opacity-80 uppercase font-bold">bought 5K FB Followers</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const products = [
+            { id:1, name:"Facebook Followers", plat:"Facebook", icon:"fa-brands fa-facebook", color:"#1877F2",
+              desc:"Grow your professional Facebook presence instantly. High quality followers with high retention and lifetime refill guarantee. Used by 2500+ Sri Lankan pages.",
+              tiers:[{q:"1K",p:699}, {q:"2K",p:1299}, {q:"5K",p:1899}, {q:"10K",p:2499, b:"1K FREE"}, {q:"20K",p:4799}] },
+            { id:2, name:"TikTok Followers", plat:"TikTok", icon:"fa-brands fa-tiktok", color:"#fff",
+              desc:"Viral your TikTok content today. Increase your follower count to unlock LIVE features and creator funds. Safe and fast delivery.",
+              tiers:[{q:"1K",p:1199}, {q:"5K",p:2599}, {q:"10K",p:3899}] },
+            { id:3, name:"Facebook Likes", plat:"Facebook", icon:"fa-solid fa-thumbs-up", color:"#1877F2",
+              desc:"Build trust on your posts. Get high quality likes from real-looking accounts. Excellent social proof for business owners and sellers.",
+              tiers:[{q:"1K",p:500}, {q:"2K",p:900}, {q:"5K",p:2000}, {q:"10K",p:3500}, {q:"20K",p:5500}, {q:"100K",p:16999}] },
+            { id:4, name:"FB Group Members", plat:"Facebook", icon:"fa-solid fa-users", color:"#1877F2",
+              desc:"Grow your community. Boost your group numbers to attract organic traffic. Reliable and safe for any group type.",
+              tiers:[{q:"1K",p:999}, {q:"5K",p:2999}, {q:"10K",p:3599}] }
+        ];
+
+        const lankanUsers = ["Kasun", "Saman", "Piyumi", "Amara", "Nimal", "Sunil", "Chanuka", "Dilshan", "Hiruni", "Tharindu"];
+        const lankanCities = ["Colombo", "Kandy", "Galle", "Negombo", "Jaffna", "Gampaha", "Matara", "Kurunegala", "Anuradhapura"];
+
+        const reviews = [
+            {u:"Kasun M.", r:5, t:"Super speed machan. Order eka 30 mins walin start una. Verified!"},
+            {u:"Sanduni S.", r:5, t:"Godak trusted. Followers drop wenne na. Refill guarantee eka thiyenawa."},
+            {u:"Nadeesh R.", r:5, t:"10K bundle eka gaththa. 1K bonus ekath awa. Best price in SL."},
+            {u:"Imesh P.", r:4, t:"TikTok followers are very high quality. Account growth is good now."}
+        ];
+
+        let activeP = null;
+        let activeT = 0;
+
+        // --- CORE LOGIC ---
+        window.addEventListener('DOMContentLoaded', () => {
+            // Splash Timer
+            let bar = document.getElementById('loader-fill');
+            let p = 0;
+            const i = setInterval(() => {
+                p += 20; bar.style.width = p + '%';
+                if(p >= 100) {
+                    clearInterval(i);
+                    setTimeout(() => { document.getElementById('splash').style.opacity = '0'; setTimeout(() => document.getElementById('splash').style.display='none', 600); }, 300);
+                }
+            }, 100);
+
+            renderGrid();
+            initSlides();
+            startSocialProof();
+        });
+
+        function renderGrid() {
+            document.getElementById('product-grid').innerHTML = products.map(p => {
+                const startPrice = p.tiers[0].p;
+                const oldPrice = Math.round(startPrice / 0.7); // 30% discount logic
+                const saveAmount = oldPrice - startPrice;
+
+                return `
+                <div class="product-card p-5 rounded-[32px] cursor-pointer text-center relative overflow-hidden group" onclick="openModal(${p.id})">
+                    <div class="absolute top-3 left-3 flex flex-col items-start gap-1">
+                        <span class="bg-indigo-600 text-white text-[8px] font-black px-2 py-0.5 rounded-full">-30% OFF</span>
+                        <span class="save-badge">SAVE RS.${saveAmount}</span>
+                    </div>
+                    <div class="w-full aspect-square bg-slate-800 rounded-3xl flex items-center justify-center mb-4 transition-transform group-hover:scale-110">
+                        <i class="${p.icon} text-5xl" style="color: ${p.color}"></i>
+                    </div>
+                    <h4 class="font-bold text-sm text-white mb-2">${p.name}</h4>
+                    <div class="flex flex-col">
+                        <span class="text-[10px] text-slate-500 line-through">Rs.${oldPrice}</span>
+                        <span class="text-lg font-black text-indigo-400">Rs.${startPrice}</span>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        function initSlides() {
+            let cur = 0;
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            setInterval(() => {
+                slides[cur].classList.remove('active');
+                dots[cur].classList.replace('bg-white', 'bg-white/20');
+                cur = (cur + 1) % slides.length;
+                slides[cur].classList.add('active');
+                dots[cur].classList.replace('bg-white/20', 'bg-white');
+            }, 4000);
+        }
+
+        function openModal(id) {
+            activeP = products.find(x => x.id === id);
+            activeT = 0;
+            renderModal();
+            document.getElementById('p-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('p-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function setTier(idx) {
+            activeT = idx;
+            renderModal();
+        }
+
+        function renderModal() {
+            const t = activeP.tiers[activeT];
+            const oldP = Math.round(t.p / 0.7);
+            const saveA = oldP - t.p;
+
+            document.getElementById('m-final-price').innerText = `Rs.${t.p}`;
+            document.getElementById('m-save-tag').innerText = `SAVE RS.${saveA}`;
+
+            document.getElementById('modal-body').innerHTML = `
+                <div class="relative py-12 px-6 flex flex-col items-center">
+                    <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-white"><i class="fa-solid fa-xmark"></i></button>
+                    <div class="w-24 h-24 bg-slate-800 rounded-[32px] flex items-center justify-center mb-6 shadow-2xl">
+                        <i class="${activeP.icon} text-5xl" style="color:${activeP.color}"></i>
+                    </div>
+                    <h2 class="text-3xl font-black mb-2">${activeP.name}</h2>
+                    <div class="flex items-center gap-2 mb-8">
+                        <div class="flex text-amber-400 text-xs">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-indigo-400 font-bold uppercase tracking-widest">Premium Rank #1</span>
+                    </div>
+                    
+                    <div class="w-full mb-8">
+                        <h4 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-4 px-2">Select Bundle Size</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            ${activeP.tiers.map((tr, i) => `
+                                <div onclick="setTier(${i})" class="p-5 rounded-[24px] border-2 transition-all cursor-pointer relative ${activeT === i ? 'border-indigo-600 bg-indigo-900/40' : 'border-white/5 bg-white/5'}">
+                                    <p class="font-black text-lg ${activeT === i ? 'text-indigo-400' : 'text-white'}">${tr.q}</p>
+                                    <p class="text-xs text-slate-400 font-bold">Rs.${tr.p}</p>
+                                    ${tr.b ? `<span class="absolute top-0 right-0 bg-amber-500 text-black text-[7px] font-black px-2 py-0.5 rounded-bl-lg uppercase">${tr.b}</span>` : ''}
+                                    ${activeT === i ? `<i class="fa-solid fa-circle-check absolute bottom-2 right-2 text-indigo-400 text-xs"></i>` : ''}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="w-full grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-indigo-900/30 p-4 rounded-3xl border border-indigo-500/20 text-center">
+                            <i class="fa-solid fa-bolt text-indigo-400 mb-2"></i>
+                            <p class="text-[10px] font-black uppercase text-indigo-300">Fast Delivery</p>
+                        </div>
+                        <div class="bg-green-900/30 p-4 rounded-3xl border border-green-500/20 text-center">
+                            <i class="fa-solid fa-shield-check text-green-400 mb-2"></i>
+                            <p class="text-[10px] font-black uppercase text-green-300">No Password</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full text-slate-400 text-sm leading-relaxed mb-10 text-center px-4">
+                        ${activeP.desc}
+                    </div>
+
+                    <div class="w-full px-2">
+                        <h4 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-6">Customer Feedbacks</h4>
+                        <div class="space-y-4">
+                            ${reviews.map(rv => `
+                                <div class="bg-white/5 p-4 rounded-3xl border border-white/5">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-black text-white">${rv.u}</span>
+                                        <div class="flex text-[8px] text-amber-400">
+                                            ${'<i class="fa-solid fa-star"></i>'.repeat(rv.r)}
+                                        </div>
+                                    </div>
+                                    <p class="text-[11px] text-slate-400 italic font-medium leading-relaxed">"${rv.t}"</p>
+                                    <div class="mt-3 flex items-center gap-1 text-[8px] font-black text-green-400 uppercase">
+                                        <i class="fa-solid fa-circle-check"></i> VERIFIED PURCHASE
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function sendOrder() {
+            const t = activeP.tiers[activeT];
+            const msg = `Hello BoostUp.LK! I'm interested in:\n\n🔥 *Product:* ${activeP.name}\n📦 *Package:* ${t.q}\n💰 *Price:* Rs. ${t.p}\n\nPlease share payment details.`;
+            window.open(`https://wa.me/94789426655?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function startSocialProof() {
+            const toast = document.getElementById('toast');
+            setInterval(() => {
+                if(Math.random() > 0.4) {
+                    const u = lankanUsers[Math.floor(Math.random()*lankanUsers.length)];
+                    const c = lankanCities[Math.floor(Math.random()*lankanCities.length)];
+                    const p = products[Math.floor(Math.random()*products.length)];
+                    const q = p.tiers[Math.floor(Math.random()*p.tiers.length)].q;
+
+                    document.getElementById('t-user').innerText = `${u} from ${c}`;
+                    document.getElementById('t-action').innerText = `Purchased ${q} ${p.name}`;
+                    
+                    toast.classList.remove('hidden');
+                    setTimeout(() => toast.classList.add('hidden'), 5000);
+                }
+            }, 12000);
+        }
+    </script>
+</body>
+</html>
+
